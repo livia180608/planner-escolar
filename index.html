@@ -1,0 +1,4098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu Planner Escolar V3</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+:root{
+    --primary:#6c63ff;
+    --primary-dark:#574fe6;
+    --background:#f4f5fb;
+    --card:#fff;
+    --text:#252535;
+    --muted:#777;
+    --border:#ddd;
+    --danger:#e74c3c;
+    --success:#27ae60;
+    --warning:#f39c12;
+}
+
+body{
+    background:var(--background);
+    color:var(--text);
+    transition:.3s;
+}
+
+body.dark{
+    --background:#151722;
+    --card:#222531;
+    --text:#fff;
+    --muted:#aaa;
+    --border:#444;
+}
+
+/* =========================
+ LOGIN
+========================= */
+
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#6c63ff,#938cff);
+}
+
+.loginBox{
+    width:100%;
+    max-width:420px;
+    background:white;
+    padding:35px;
+    border-radius:22px;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.loginBox h1{
+    text-align:center;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.loginBox p{
+    text-align:center;
+    color:#777;
+    margin-bottom:25px;
+}
+
+.formGroup{
+    margin-bottom:15px;
+}
+
+.formGroup label{
+    display:block;
+    font-weight:bold;
+    margin-bottom:6px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    outline:none;
+    background:var(--card);
+    color:var(--text);
+}
+
+textarea{
+    resize:vertical;
+}
+
+.loginButton{
+    width:100%;
+    padding:13px;
+    background:var(--primary);
+    color:white;
+    border-radius:9px;
+    font-size:16px;
+    font-weight:bold;
+}
+
+.loginSwitch{
+    text-align:center;
+    color:var(--primary);
+    margin-top:18px;
+    cursor:pointer;
+}
+
+/* =========================
+ APP
+========================= */
+
+#app{
+    display:none;
+}
+
+header{
+    background:linear-gradient(135deg,#6c63ff,#938cff);
+    color:white;
+    padding:22px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.headerButtons{
+    display:flex;
+    gap:10px;
+}
+
+.headerButtons button{
+    padding:10px 14px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.themeButton{
+    color:var(--primary);
+}
+
+.logoutButton{
+    color:var(--danger);
+}
+
+/* =========================
+ NAV
+========================= */
+
+nav{
+    background:var(--card);
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    padding:12px;
+    box-shadow:0 3px 15px rgba(0,0,0,.08);
+    overflow-x:auto;
+}
+
+nav button{
+    background:transparent;
+    color:var(--text);
+    padding:10px 14px;
+    border-radius:9px;
+    white-space:nowrap;
+    border:none;
+    cursor:pointer;
+}
+
+nav button:hover,
+nav button.active{
+    background:var(--primary);
+    color:white;
+}
+
+/* =========================
+ CONTAINER
+========================= */
+
+.container{
+    width:92%;
+    max-width:1250px;
+    margin:30px auto;
+}
+
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.card{
+    background:var(--card);
+    padding:23px;
+    border-radius:17px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+    margin-bottom:22px;
+}
+
+.titleRow{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.titleRow h2{
+    color:var(--primary);
+}
+
+.addButton{
+    background:var(--primary);
+    color:white;
+    padding:11px 16px;
+    border-radius:9px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.addButton:hover{
+    background:var(--primary-dark);
+}
+
+/* =========================
+ DASHBOARD
+========================= */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+}
+
+.stat{
+    background:var(--card);
+    padding:22px;
+    border-radius:17px;
+    box-shadow:0 5px 20px rgba(0,0,0,.07);
+}
+
+.stat h3{
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+.statNumber{
+    font-size:32px;
+    font-weight:bold;
+}
+
+/* =========================
+ MATÉRIAS
+========================= */
+
+.subjectGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+.subject{
+    background:var(--card);
+    border-radius:16px;
+    padding:20px;
+    border-left:6px solid var(--primary);
+    box-shadow:0 5px 15px rgba(0,0,0,.07);
+}
+
+.subject h3{
+    color:var(--primary);
+    margin-bottom:8px;
+    font-size:20px;
+}
+
+.subjectTeacher{
+    color:var(--muted);
+    margin-bottom:14px;
+}
+
+.subjectStats{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:15px;
+}
+
+.badge{
+    padding:6px 9px;
+    border-radius:20px;
+    background:#eee;
+    font-size:12px;
+}
+
+body.dark .badge{
+    background:#333644;
+}
+
+.subjectButtons{
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:8px 11px;
+    border-radius:8px;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.viewBtn{
+    background:var(--primary);
+    color:white;
+}
+
+.editBtn{
+    background:var(--warning);
+    color:white;
+}
+
+.deleteBtn{
+    background:var(--danger);
+    color:white;
+}
+
+.successBtn{
+    background:var(--success);
+    color:white;
+}
+
+/* =========================
+ DETALHES DA MATÉRIA
+========================= */
+
+#subjectDetails{
+    display:none;
+}
+
+.backButton{
+    background:#777;
+    color:white;
+    padding:10px 14px;
+    border-radius:9px;
+    border:none;
+    cursor:pointer;
+    margin-bottom:18px;
+}
+
+.subjectHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.subjectHeader h2{
+    color:var(--primary);
+    font-size:28px;
+}
+
+.subjectInfo{
+    color:var(--muted);
+    margin-top:7px;
+}
+
+.detailGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.detailCard{
+    background:var(--card);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,.06);
+}
+
+.detailCard h3{
+    color:var(--primary);
+    margin-bottom:15px;
+}
+
+.taskItem,
+.gradeItem,
+.scheduleItem{
+    padding:13px;
+    background:#f3f4fa;
+    border-radius:10px;
+    margin-bottom:9px;
+}
+
+body.dark .taskItem,
+body.dark .gradeItem,
+body.dark .scheduleItem{
+    background:#30333f;
+}
+
+.taskTop{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.taskName{
+    font-weight:bold;
+}
+
+.taskDate{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
+}
+
+.taskActions{
+    display:flex;
+    gap:5px;
+    margin-top:10px;
+}
+
+.completed{
+    text-decoration:line-through;
+    opacity:.5;
+}
+
+.empty{
+    color:var(--muted);
+    text-align:center;
+    padding:15px;
+}
+
+/* =========================
+ CALENDÁRIO
+========================= */
+
+.calendarHeader{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.calendarHeader button{
+    background:var(--primary);
+    color:white;
+    padding:10px 14px;
+    border-radius:9px;
+    border:none;
+    cursor:pointer;
+}
+
+.weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:5px;
+}
+
+.weekday{
+    text-align:center;
+    font-weight:bold;
+    color:var(--primary);
+    padding:8px;
+}
+
+.calendarGrid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:5px;
+}
+
+.day{
+    min-height:100px;
+    background:#f2f3f8;
+    padding:8px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+body.dark .day{
+    background:#30333f;
+}
+
+.day:hover{
+    transform:translateY(-2px);
+}
+
+.today{
+    border:2px solid var(--primary);
+}
+
+.dayNumber{
+    font-weight:bold;
+}
+
+.event{
+    margin-top:6px;
+    background:var(--primary);
+    color:white;
+    padding:4px;
+    border-radius:5px;
+    font-size:10px;
+    overflow:hidden;
+    white-space:nowrap;
+}
+
+/* =========================
+ HORÁRIOS
+========================= */
+
+.tableContainer{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:800px;
+}
+
+th,
+td{
+    border:1px solid var(--border);
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:var(--primary);
+    color:white;
+}
+
+.tableAction{
+    display:flex;
+    justify-content:center;
+    gap:5px;
+}
+
+/* =========================
+ DESEMPENHO
+========================= */
+
+.gradeForm{
+    display:grid;
+    grid-template-columns:2fr 1fr 2fr auto;
+    gap:10px;
+    align-items:end;
+}
+
+.grade{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:13px;
+    background:#f3f4fa;
+    border-radius:9px;
+    margin-top:8px;
+}
+
+body.dark .grade{
+    background:#30333f;
+}
+
+.chart{
+    display:flex;
+    align-items:end;
+    gap:22px;
+    min-height:280px;
+    overflow-x:auto;
+    padding:20px;
+}
+
+.barColumn{
+    min-width:70px;
+    height:240px;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    align-items:center;
+}
+
+.bar{
+    width:45px;
+    background:var(--primary);
+    border-radius:8px 8px 0 0;
+    min-height:4px;
+}
+
+.barName{
+    margin-top:7px;
+    text-align:center;
+    font-size:12px;
+}
+
+/* =========================
+ METAS
+========================= */
+
+.goalGrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:15px;
+}
+
+.goal{
+    background:var(--card);
+    padding:18px;
+    border-left:5px solid var(--primary);
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+
+.goal h3{
+    color:var(--primary);
+    margin-bottom:8px;
+}
+
+/* =========================
+ MODAL
+========================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:100;
+}
+
+.modalBox{
+    background:var(--card);
+    width:100%;
+    max-width:500px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:25px;
+    border-radius:18px;
+}
+
+.modalBox h2{
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.modalActions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.saveButton{
+    flex:1;
+    background:var(--primary);
+    color:white;
+    padding:12px;
+    border-radius:9px;
+    border:none;
+    cursor:pointer;
+}
+
+.cancelButton{
+    flex:1;
+    background:#777;
+    color:white;
+    padding:12px;
+    border-radius:9px;
+    border:none;
+    cursor:pointer;
+}
+
+/* =========================
+ RESPONSIVO
+========================= */
+
+@media(max-width:700px){
+
+    header h1{
+        font-size:21px;
+    }
+
+    .day{
+        min-height:65px;
+        font-size:12px;
+    }
+
+    .event{
+        font-size:8px;
+    }
+
+    .gradeForm{
+        grid-template-columns:1fr;
+    }
+
+    .subjectHeader{
+        align-items:flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+ LOGIN
+===================================================== -->
+
+<div id="loginPage">
+
+<div class="loginBox">
+
+<h1>📚 Meu Planner</h1>
+
+<p id="loginDescription">
+Entre na sua conta
+</p>
+
+<div class="formGroup">
+
+<label>Usuário</label>
+
+<input
+id="loginUser"
+type="text"
+placeholder="Digite seu usuário">
+
+</div>
+
+<div class="formGroup">
+
+<label>Senha</label>
+
+<input
+id="loginPassword"
+type="password"
+placeholder="Digite sua senha">
+
+</div>
+
+<button
+class="loginButton"
+onclick="login()"
+id="loginButton">
+
+Entrar
+
+</button>
+
+<div
+class="loginSwitch"
+onclick="toggleRegister()"
+id="loginSwitch">
+
+Não possui conta? Criar conta
+
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+ APP
+===================================================== -->
+
+<div id="app">
+
+<header>
+
+<div>
+
+<h1>📚 Meu Planner Escolar</h1>
+
+<p>
+Olá, <strong id="userName"></strong>!
+</p>
+
+</div>
+
+<div class="headerButtons">
+
+<button
+class="themeButton"
+onclick="toggleTheme()">
+
+🌙 Tema
+
+</button>
+
+<button
+class="logoutButton"
+onclick="logout()">
+
+🚪 Sair
+
+</button>
+
+</div>
+
+</header>
+
+
+<nav>
+
+<button
+class="active"
+onclick="openSection('inicio',this)">
+
+🏠 Início
+
+</button>
+
+<button
+onclick="openSection('materias',this)">
+
+📚 Matérias
+
+</button>
+
+<button
+onclick="openSection('calendario',this)">
+
+📅 Calendário
+
+</button>
+
+<button
+onclick="openSection('horarios',this)">
+
+🏫 Horários
+
+</button>
+
+<button
+onclick="openSection('desempenho',this)">
+
+📊 Desempenho
+
+</button>
+
+<button
+onclick="openSection('metas',this)">
+
+🎯 Metas
+
+</button>
+
+<button
+onclick="openSection('anotacoes',this)">
+
+📌 Anotações
+
+</button>
+
+</nav>
+
+
+<div class="container">
+
+
+<!-- =====================================================
+ INÍCIO
+===================================================== -->
+
+<section
+id="inicio"
+class="section active">
+
+<div class="dashboard">
+
+<div class="stat">
+
+<h3>📚 Matérias</h3>
+
+<div
+class="statNumber"
+id="statMaterias">
+
+0
+
+</div>
+
+</div>
+
+<div class="stat">
+
+<h3>📝 Tarefas pendentes</h3>
+
+<div
+class="statNumber"
+id="statTasks">
+
+0
+
+</div>
+
+</div>
+
+<div class="stat">
+
+<h3>✅ Concluídas</h3>
+
+<div
+class="statNumber"
+id="statCompleted">
+
+0
+
+</div>
+
+</div>
+
+<div class="stat">
+
+<h3>🎯 Metas</h3>
+
+<div
+class="statNumber"
+id="statGoals">
+
+0
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card" style="margin-top:25px">
+
+<h2 style="color:var(--primary);margin-bottom:10px">
+
+👋 Bem-vindo ao seu planner!
+
+</h2>
+
+<p>
+
+Agora suas tarefas ficam organizadas
+diretamente dentro de cada matéria.
+
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ MATÉRIAS
+===================================================== -->
+
+<section
+id="materias"
+class="section">
+
+<div id="subjectMain">
+
+<div class="card">
+
+<div class="titleRow">
+
+<div>
+
+<h2>📚 Minhas matérias</h2>
+
+<p style="color:var(--muted);margin-top:5px">
+
+Clique em uma matéria para ver tudo
+o que precisa fazer nela.
+
+</p>
+
+</div>
+
+<button
+class="addButton"
+onclick="openSubjectModal()">
+
++ Nova matéria
+
+</button>
+
+</div>
+
+<div
+class="subjectGrid"
+id="subjectList">
+
+</div>
+
+</div>
+
+</div>
+
+
+<div id="subjectDetails">
+
+<button
+class="backButton"
+onclick="backToSubjects()">
+
+← Voltar para matérias
+
+</button>
+
+<div
+id="subjectDetailContent">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ CALENDÁRIO
+===================================================== -->
+
+<section
+id="calendario"
+class="section">
+
+<div class="card">
+
+<div class="calendarHeader">
+
+<button onclick="previousMonth()">
+◀
+</button>
+
+<h2 id="monthYear"></h2>
+
+<button onclick="nextMonth()">
+▶
+</button>
+
+</div>
+
+<div class="weekdays">
+
+<div class="weekday">Dom</div>
+<div class="weekday">Seg</div>
+<div class="weekday">Ter</div>
+<div class="weekday">Qua</div>
+<div class="weekday">Qui</div>
+<div class="weekday">Sex</div>
+<div class="weekday">Sáb</div>
+
+</div>
+
+<div
+class="calendarGrid"
+id="calendarDays">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ HORÁRIOS
+===================================================== -->
+
+<section
+id="horarios"
+class="section">
+
+<div class="card">
+
+<div class="titleRow">
+
+<h2>🏫 Grade de horários</h2>
+
+<button
+class="addButton"
+onclick="openScheduleModal()">
+
++ Adicionar horário
+
+</button>
+
+</div>
+
+<div class="tableContainer">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Horário</th>
+<th>Segunda</th>
+<th>Terça</th>
+<th>Quarta</th>
+<th>Quinta</th>
+<th>Sexta</th>
+<th>Ações</th>
+
+</tr>
+
+</thead>
+
+<tbody
+id="scheduleList">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ DESEMPENHO
+===================================================== -->
+
+<section
+id="desempenho"
+class="section">
+
+<div class="card">
+
+<div class="titleRow">
+
+<h2>📊 Notas</h2>
+
+</div>
+
+<div class="gradeForm">
+
+<div>
+
+<label>Matéria</label>
+
+<select id="gradeSubject"></select>
+
+</div>
+
+<div>
+
+<label>Nota</label>
+
+<input
+id="gradeValue"
+type="number"
+min="0"
+max="10"
+step=".1"
+placeholder="0-10">
+
+</div>
+
+<div>
+
+<label>Avaliação</label>
+
+<input
+id="gradeName"
+placeholder="Ex.: Prova">
+
+</div>
+
+<button
+class="addButton"
+onclick="addGrade()">
+
+Adicionar
+
+</button>
+
+</div>
+
+<div id="gradeList"></div>
+
+</div>
+
+
+<div class="card">
+
+<h2 style="color:var(--primary);margin-bottom:10px">
+
+📈 Médias por matéria
+
+</h2>
+
+<div
+class="chart"
+id="chart">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ METAS
+===================================================== -->
+
+<section
+id="metas"
+class="section">
+
+<div class="card">
+
+<div class="titleRow">
+
+<h2>🎯 Minhas metas</h2>
+
+<button
+class="addButton"
+onclick="openGoalModal()">
+
++ Nova meta
+
+</button>
+
+</div>
+
+<div
+class="goalGrid"
+id="goalList">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+ ANOTAÇÕES
+===================================================== -->
+
+<section
+id="anotacoes"
+class="section">
+
+<div class="card">
+
+<div class="titleRow">
+
+<h2>📌 Anotações</h2>
+
+<button
+class="addButton"
+onclick="saveNotes()">
+
+💾 Salvar
+
+</button>
+
+</div>
+
+<textarea
+id="notes"
+rows="14"
+placeholder="Escreva suas anotações..."></textarea>
+
+</div>
+
+</section>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+ MODAL
+===================================================== -->
+
+<div
+class="modal"
+id="modal">
+
+<div class="modalBox">
+
+<h2 id="modalTitle"></h2>
+
+<div id="modalContent"></div>
+
+<div class="modalActions">
+
+<button
+class="saveButton"
+onclick="saveModal()">
+
+Salvar
+
+</button>
+
+<button
+class="cancelButton"
+onclick="closeModal()">
+
+Cancelar
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+ USUÁRIOS
+===================================================== */
+
+let users =
+JSON.parse(
+localStorage.getItem("plannerUsersV3")
+) || {};
+
+let currentUser = null;
+
+let data = null;
+
+let registerMode = false;
+
+
+/* =====================================================
+ MATÉRIAS PADRÃO
+===================================================== */
+
+function defaultSubjects(){
+
+return [
+
+{
+id:1,
+name:"Português",
+teacher:""
+},
+
+{
+id:2,
+name:"Matemática",
+teacher:""
+},
+
+{
+id:3,
+name:"História",
+teacher:""
+},
+
+{
+id:4,
+name:"Geografia",
+teacher:""
+},
+
+{
+id:5,
+name:"Biologia",
+teacher:""
+},
+
+{
+id:6,
+name:"Química",
+teacher:""
+},
+
+{
+id:7,
+name:"Física",
+teacher:""
+},
+
+{
+id:8,
+name:"Inglês",
+teacher:""
+},
+
+{
+id:9,
+name:"Filosofia",
+teacher:""
+},
+
+{
+id:10,
+name:"Sociologia",
+teacher:""
+},
+
+{
+id:11,
+name:"Educação Física",
+teacher:""
+},
+
+{
+id:12,
+name:"Artes",
+teacher:""
+},
+
+{
+id:13,
+name:"Informática",
+teacher:""
+}
+
+];
+
+}
+
+
+/* =====================================================
+ ESTRUTURA DO USUÁRIO
+===================================================== */
+
+function newUser(){
+
+return {
+
+password:"",
+
+subjects:defaultSubjects(),
+
+tasks:[],
+
+grades:[],
+
+schedules:[],
+
+goals:[],
+
+events:[],
+
+notes:"",
+
+dark:false
+
+};
+
+}
+
+
+/* =====================================================
+ LOGIN
+===================================================== */
+
+function toggleRegister(){
+
+registerMode=!registerMode;
+
+document.getElementById(
+"loginDescription"
+).innerText =
+registerMode
+?
+"Crie sua conta"
+:
+"Entre na sua conta";
+
+document.getElementById(
+"loginButton"
+).innerText =
+registerMode
+?
+"Criar conta"
+:
+"Entrar";
+
+document.getElementById(
+"loginSwitch"
+).innerText =
+registerMode
+?
+"Já possui conta? Entrar"
+:
+"Não possui conta? Criar conta";
+
+}
+
+
+function login(){
+
+const username =
+document.getElementById(
+"loginUser"
+).value.trim();
+
+const password =
+document.getElementById(
+"loginPassword"
+).value;
+
+if(!username || !password){
+
+alert(
+"Preencha usuário e senha."
+);
+
+return;
+
+}
+
+
+/* CRIAR CONTA */
+
+if(registerMode){
+
+if(users[username]){
+
+alert(
+"Esse usuário já existe."
+);
+
+return;
+
+}
+
+const newData =
+newUser();
+
+newData.password =
+password;
+
+users[username] =
+newData;
+
+saveUsers();
+
+alert(
+"Conta criada com sucesso!"
+);
+
+registerMode=false;
+
+}
+
+
+/* ENTRAR */
+
+if(!users[username]){
+
+alert(
+"Usuário não encontrado."
+);
+
+return;
+
+}
+
+if(
+users[username].password
+!== password
+){
+
+alert(
+"Senha incorreta."
+);
+
+return;
+
+}
+
+currentUser=username;
+
+data=users[username];
+
+localStorage.setItem(
+"currentPlannerUserV3",
+currentUser
+);
+
+showApp();
+
+}
+
+
+/* =====================================================
+ SALVAR
+===================================================== */
+
+function saveUsers(){
+
+if(currentUser){
+
+users[currentUser]=data;
+
+}
+
+localStorage.setItem(
+"plannerUsersV3",
+JSON.stringify(users)
+);
+
+}
+
+
+/* =====================================================
+ MOSTRAR APP
+===================================================== */
+
+function showApp(){
+
+document.getElementById(
+"loginPage"
+).style.display="none";
+
+document.getElementById(
+"app"
+).style.display="block";
+
+document.getElementById(
+"userName"
+).innerText=currentUser;
+
+updateEverything();
+
+}
+
+
+/* =====================================================
+ LOGOUT
+===================================================== */
+
+function logout(){
+
+localStorage.removeItem(
+"currentPlannerUserV3"
+);
+
+location.reload();
+
+}
+
+
+/* =====================================================
+ NAVEGAÇÃO
+===================================================== */
+
+function openSection(id,button){
+
+document
+.querySelectorAll(".section")
+.forEach(
+section =>
+section.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+document
+.querySelectorAll("nav button")
+.forEach(
+btn =>
+btn.classList.remove("active")
+);
+
+button.classList.add("active");
+
+if(id==="desempenho"){
+
+showGrades();
+
+drawChart();
+
+}
+
+if(id==="calendario"){
+
+renderCalendar();
+
+}
+
+}
+
+
+/* =====================================================
+ MODAL
+===================================================== */
+
+let modalType=null;
+
+let editingId=null;
+
+let selectedSubjectId=null;
+
+
+function closeModal(){
+
+document.getElementById(
+"modal"
+).style.display="none";
+
+}
+
+
+/* =====================================================
+ MATÉRIA - MODAL
+===================================================== */
+
+function openSubjectModal(id=null){
+
+modalType="subject";
+
+editingId=id;
+
+const subject =
+id
+?
+data.subjects.find(
+s=>s.id===id
+)
+:
+null;
+
+document.getElementById(
+"modalTitle"
+).innerText =
+subject
+?
+"✏️ Editar matéria"
+:
+"📚 Nova matéria";
+
+document.getElementById(
+"modalContent"
+).innerHTML=`
+
+<div class="formGroup">
+
+<label>Nome da matéria</label>
+
+<input
+id="modalName"
+value="${
+subject
+?
+escapeHTML(subject.name)
+:
+""
+}"
+placeholder="Ex.: Espanhol">
+
+</div>
+
+<div class="formGroup">
+
+<label>Professor</label>
+
+<input
+id="modalTeacher"
+value="${
+subject
+?
+escapeHTML(subject.teacher)
+:
+""
+}"
+placeholder="Nome do professor">
+
+</div>
+
+`;
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+
+/* =====================================================
+ TAREFA - DENTRO DA MATÉRIA
+===================================================== */
+
+function openTaskModal(
+subjectId,
+taskId=null
+){
+
+modalType="task";
+
+editingId=taskId;
+
+selectedSubjectId=subjectId;
+
+const task =
+taskId
+?
+data.tasks.find(
+t=>t.id===taskId
+)
+:
+null;
+
+document.getElementById(
+"modalTitle"
+).innerText =
+task
+?
+"✏️ Editar tarefa"
+:
+"📝 Nova tarefa";
+
+document.getElementById(
+"modalContent"
+).innerHTML=`
+
+<div class="formGroup">
+
+<label>O que precisa fazer?</label>
+
+<input
+id="modalTaskName"
+value="${
+task
+?
+escapeHTML(task.name)
+:
+""
+}"
+placeholder="Ex.: Fazer exercícios">
+
+</div>
+
+<div class="formGroup">
+
+<label>Data de entrega</label>
+
+<input
+id="modalTaskDate"
+type="date"
+value="${
+task
+?
+task.date
+:
+""
+}">
+
+</div>
+
+<div class="formGroup">
+
+<label>Descrição</label>
+
+<textarea
+id="modalTaskDescription"
+rows="4"
+placeholder="Detalhes da tarefa...">${
+task
+?
+escapeHTML(task.description)
+:
+""
+}</textarea>
+
+</div>
+
+`;
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+
+/* =====================================================
+ NOTA DENTRO DA MATÉRIA
+===================================================== */
+
+function openSubjectGradeModal(
+subjectId,
+gradeId=null
+){
+
+modalType="subjectGrade";
+
+editingId=gradeId;
+
+selectedSubjectId=subjectId;
+
+const grade =
+gradeId
+?
+data.grades.find(
+g=>g.id===gradeId
+)
+:
+null;
+
+document.getElementById(
+"modalTitle"
+).innerText =
+grade
+?
+"✏️ Editar nota"
+:
+"📊 Nova nota";
+
+document.getElementById(
+"modalContent"
+).innerHTML=`
+
+<div class="formGroup">
+
+<label>Avaliação</label>
+
+<input
+id="modalGradeName"
+value="${
+grade
+?
+escapeHTML(grade.name)
+:
+""
+}"
+placeholder="Ex.: Prova de Matemática">
+
+</div>
+
+<div class="formGroup">
+
+<label>Nota</label>
+
+<input
+id="modalGradeValue"
+type="number"
+min="0"
+max="10"
+step=".1"
+value="${
+grade
+?
+grade.value
+:
+""
+}"
+placeholder="0 a 10">
+
+</div>
+
+`;
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+
+/* =====================================================
+ SALVAR MODAL
+===================================================== */
+
+function saveModal(){
+
+/* MATÉRIA */
+
+if(modalType==="subject"){
+
+const name =
+document.getElementById(
+"modalName"
+).value.trim();
+
+const teacher =
+document.getElementById(
+"modalTeacher"
+).value.trim();
+
+if(!name){
+
+alert(
+"Digite o nome da matéria."
+);
+
+return;
+
+}
+
+if(editingId){
+
+const subject =
+data.subjects.find(
+s=>s.id===editingId
+);
+
+subject.name=name;
+
+subject.teacher=teacher;
+
+}else{
+
+data.subjects.push({
+
+id:Date.now(),
+
+name:name,
+
+teacher:teacher
+
+});
+
+}
+
+}
+
+
+/* TAREFA */
+
+if(modalType==="task"){
+
+const name =
+document.getElementById(
+"modalTaskName"
+).value.trim();
+
+const date =
+document.getElementById(
+"modalTaskDate"
+).value;
+
+const description =
+document.getElementById(
+"modalTaskDescription"
+).value.trim();
+
+if(!name){
+
+alert(
+"Digite o nome da tarefa."
+);
+
+return;
+
+}
+
+if(editingId){
+
+const task =
+data.tasks.find(
+t=>t.id===editingId
+);
+
+task.name=name;
+
+task.date=date;
+
+task.description=
+description;
+
+}else{
+
+data.tasks.push({
+
+id:Date.now(),
+
+subjectId:
+selectedSubjectId,
+
+name:name,
+
+date:date,
+
+description:
+description,
+
+completed:false
+
+});
+
+}
+
+}
+
+
+/* NOTA DA MATÉRIA */
+
+if(modalType==="subjectGrade"){
+
+const name =
+document.getElementById(
+"modalGradeName"
+).value.trim();
+
+const value =
+parseFloat(
+document.getElementById(
+"modalGradeValue"
+).value
+);
+
+if(!name || isNaN(value)){
+
+alert(
+"Preencha os campos."
+);
+
+return;
+
+}
+
+if(value<0 || value>10){
+
+alert(
+"A nota deve estar entre 0 e 10."
+);
+
+return;
+
+}
+
+if(editingId){
+
+const grade =
+data.grades.find(
+g=>g.id===editingId
+);
+
+grade.name=name;
+
+grade.value=value;
+
+}else{
+
+data.grades.push({
+
+id:Date.now(),
+
+subjectId:
+selectedSubjectId,
+
+subject:
+data.subjects.find(
+s=>s.id===selectedSubjectId
+).name,
+
+name:name,
+
+value:value
+
+});
+
+}
+
+}
+
+
+/* HORÁRIO */
+
+if(modalType==="schedule"){
+
+const schedule={
+
+id:
+editingId ||
+Date.now(),
+
+time:
+document.getElementById(
+"modalTime"
+).value,
+
+mon:
+document.getElementById(
+"modalMon"
+).value,
+
+tue:
+document.getElementById(
+"modalTue"
+).value,
+
+wed:
+document.getElementById(
+"modalWed"
+).value,
+
+thu:
+document.getElementById(
+"modalThu"
+).value,
+
+fri:
+document.getElementById(
+"modalFri"
+).value
+
+};
+
+if(editingId){
+
+const index =
+data.schedules.findIndex(
+s=>s.id===editingId
+);
+
+data.schedules[index]=schedule;
+
+}else{
+
+data.schedules.push(schedule);
+
+}
+
+}
+
+
+/* META */
+
+if(modalType==="goal"){
+
+const name =
+document.getElementById(
+"modalGoalName"
+).value.trim();
+
+const date =
+document.getElementById(
+"modalGoalDate"
+).value;
+
+if(!name){
+
+alert(
+"Digite sua meta."
+);
+
+return;
+
+}
+
+if(editingId){
+
+const goal =
+data.goals.find(
+g=>g.id===editingId
+);
+
+goal.name=name;
+
+goal.date=date;
+
+}else{
+
+data.goals.push({
+
+id:Date.now(),
+
+name:name,
+
+date:date
+
+});
+
+}
+
+}
+
+saveUsers();
+
+closeModal();
+
+updateEverything();
+
+if(
+selectedSubjectId
+){
+
+showSubjectDetails(
+selectedSubjectId
+);
+
+}
+
+}
+
+
+/* =====================================================
+ MATÉRIAS
+===================================================== */
+
+function showSubjects(){
+
+const list =
+document.getElementById(
+"subjectList"
+);
+
+list.innerHTML="";
+
+data.subjects.forEach(
+subject=>{
+
+const tasks =
+data.tasks.filter(
+t=>t.subjectId===subject.id
+);
+
+const pending =
+tasks.filter(
+t=>!t.completed
+).length;
+
+const grades =
+data.grades.filter(
+g=>g.subjectId===subject.id
+);
+
+let average="--";
+
+if(grades.length){
+
+average=(
+grades.reduce(
+(a,b)=>a+b.value,
+0
+)/grades.length
+).toFixed(1);
+
+}
+
+const div =
+document.createElement(
+"div"
+);
+
+div.className="subject";
+
+div.innerHTML=`
+
+<h3>
+📚 ${escapeHTML(subject.name)}
+</h3>
+
+<div class="subjectTeacher">
+
+👨‍🏫 Professor:
+<strong>
+${escapeHTML(
+subject.teacher ||
+"Não cadastrado"
+)}
+</strong>
+
+</div>
+
+<div class="subjectStats">
+
+<span class="badge">
+
+📝 ${pending}
+tarefas pendentes
+
+</span>
+
+<span class="badge">
+
+📊 Média:
+${average}
+
+</span>
+
+</div>
+
+<div class="subjectButtons">
+
+<button
+class="btn viewBtn"
+onclick="showSubjectDetails(
+${subject.id}
+)">
+
+Ver matéria
+
+</button>
+
+<button
+class="btn editBtn"
+onclick="openSubjectModal(
+${subject.id}
+)">
+
+✏️ Editar
+
+</button>
+
+<button
+class="btn deleteBtn"
+onclick="deleteSubject(
+${subject.id}
+)">
+
+🗑 Excluir
+
+</button>
+
+</div>
+
+`;
+
+list.appendChild(div);
+
+});
+
+if(data.subjects.length===0){
+
+list.innerHTML=`
+
+<div class="empty">
+
+Nenhuma matéria cadastrada.
+
+</div>
+
+`;
+
+}
+
+}
+
+
+/* =====================================================
+ DETALHE DA MATÉRIA
+===================================================== */
+
+function showSubjectDetails(id){
+
+selectedSubjectId=id;
+
+const subject =
+data.subjects.find(
+s=>s.id===id
+);
+
+if(!subject) return;
+
+document.getElementById(
+"subjectMain"
+).style.display="none";
+
+document.getElementById(
+"subjectDetails"
+).style.display="block";
+
+const tasks =
+data.tasks.filter(
+t=>t.subjectId===id
+);
+
+const grades =
+data.grades.filter(
+g=>g.subjectId===id
+);
+
+const schedules =
+getSubjectSchedules(
+subject.name
+);
+
+let average="--";
+
+if(grades.length){
+
+average=(
+grades.reduce(
+(a,b)=>a+b.value,
+0
+)/grades.length
+).toFixed(1);
+
+}
+
+let taskHTML="";
+
+if(tasks.length===0){
+
+taskHTML=
+`
+<div class="empty">
+Nenhuma tarefa cadastrada.
+</div>
+`;
+
+}else{
+
+tasks
+.sort(
+(a,b)=>
+(a.date||"").localeCompare(
+b.date||""
+)
+)
+.forEach(
+task=>{
+
+taskHTML+=`
+
+<div class="taskItem">
+
+<div class="taskTop">
+
+<div>
+
+<div class="
+taskName
+${task.completed?"completed":""}
+">
+
+${task.completed?"✅":"📝"}
+
+${escapeHTML(
+task.name
+)}
+
+</div>
+
+<div class="taskDate">
+
+📅 ${
+task.date ||
+"Sem data"
+}
+
+</div>
+
+</div>
+
+</div>
+
+${
+task.description
+?
+`
+<p style="
+margin-top:8px;
+color:var(--muted);
+font-size:13px;
+">
+
+${escapeHTML(
+task.description
+)}
+
+</p>
+`
+:
+""
+}
+
+<div class="taskActions">
+
+<button
+class="btn successBtn"
+onclick="toggleTask(
+${task.id}
+)">
+
+${task.completed
+?"↩ Desmarcar"
+:"✓ Concluir"}
+
+</button>
+
+<button
+class="btn editBtn"
+onclick="openTaskModal(
+${id},
+${task.id}
+)">
+
+✏️ Editar
+
+</button>
+
+<button
+class="btn deleteBtn"
+onclick="deleteTask(
+${task.id}
+)">
+
+🗑 Excluir
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* NOTAS */
+
+let gradeHTML="";
+
+if(grades.length===0){
+
+gradeHTML=
+`
+<div class="empty">
+Nenhuma nota cadastrada.
+</div>
+`;
+
+}else{
+
+grades.forEach(
+grade=>{
+
+gradeHTML+=`
+
+<div class="gradeItem">
+
+<strong>
+${escapeHTML(
+grade.name
+)}
+</strong>
+
+<span>
+⭐ ${grade.value.toFixed(1)}
+</span>
+
+<div class="taskActions">
+
+<button
+class="btn editBtn"
+onclick="openSubjectGradeModal(
+${id},
+${grade.id}
+)">
+
+✏️
+
+</button>
+
+<button
+class="btn deleteBtn"
+onclick="deleteGrade(
+${grade.id}
+)">
+
+🗑
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* HORÁRIOS */
+
+let scheduleHTML="";
+
+if(schedules.length===0){
+
+scheduleHTML=
+`
+<div class="empty">
+
+Nenhum horário cadastrado para esta matéria.
+
+</div>
+`;
+
+}else{
+
+schedules.forEach(
+s=>{
+
+scheduleHTML+=`
+
+<div class="scheduleItem">
+
+<strong>
+🕐 ${s.time}
+</strong>
+
+<p style="margin-top:7px">
+
+${escapeHTML(
+s.day
+)}
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+/* CONTEÚDO */
+
+document.getElementById(
+"subjectDetailContent"
+).innerHTML=`
+
+<div class="card">
+
+<div class="subjectHeader">
+
+<div>
+
+<h2>
+📚 ${escapeHTML(
+subject.name
+)}
+</h2>
+
+<div class="subjectInfo">
+
+👨‍🏫 Professor:
+<strong>
+${escapeHTML(
+subject.teacher ||
+"Não informado"
+)}
+</strong>
+
+<br>
+
+📊 Média:
+<strong>
+${average}
+</strong>
+
+</div>
+
+</div>
+
+<button
+class="addButton"
+onclick="openSubjectModal(
+${id}
+)">
+
+✏️ Editar matéria
+
+</button>
+
+</div>
+
+</div>
+
+
+<div class="detailGrid">
+
+
+<div class="detailCard">
+
+<div class="titleRow">
+
+<h3>
+📝 O que preciso fazer
+</h3>
+
+<button
+class="addButton"
+onclick="openTaskModal(
+${id}
+)">
+
++ Tarefa
+
+</button>
+
+</div>
+
+${taskHTML}
+
+</div>
+
+
+<div class="detailCard">
+
+<div class="titleRow">
+
+<h3>
+📊 Notas
+</h3>
+
+<button
+class="addButton"
+onclick="openSubjectGradeModal(
+${id}
+)">
+
++ Nota
+
+</button>
+
+</div>
+
+${gradeHTML}
+
+</div>
+
+
+<div class="detailCard">
+
+<h3>
+🏫 Horários dessa matéria
+</h3>
+
+${scheduleHTML}
+
+</div>
+
+</div>
+
+`;
+
+}
+
+
+/* =====================================================
+ VOLTAR
+===================================================== */
+
+function backToSubjects(){
+
+document.getElementById(
+"subjectMain"
+).style.display="block";
+
+document.getElementById(
+"subjectDetails"
+).style.display="none";
+
+showSubjects();
+
+}
+
+
+/* =====================================================
+ TAREFAS
+===================================================== */
+
+function toggleTask(id){
+
+const task =
+data.tasks.find(
+t=>t.id===id
+);
+
+if(!task) return;
+
+task.completed=
+!task.completed;
+
+saveUsers();
+
+updateEverything();
+
+showSubjectDetails(
+task.subjectId
+);
+
+}
+
+
+function deleteTask(id){
+
+if(
+!confirm(
+"Excluir esta tarefa?"
+)
+) return;
+
+const task =
+data.tasks.find(
+t=>t.id===id
+);
+
+const subjectId =
+task?.subjectId;
+
+data.tasks=
+data.tasks.filter(
+t=>t.id!==id
+);
+
+saveUsers();
+
+updateEverything();
+
+if(subjectId){
+
+showSubjectDetails(
+subjectId
+);
+
+}
+
+}
+
+
+function deleteSubject(id){
+
+if(
+!confirm(
+"Excluir esta matéria? As tarefas e notas relacionadas também serão excluídas."
+)
+) return;
+
+data.subjects=
+data.subjects.filter(
+s=>s.id!==id
+);
+
+data.tasks=
+data.tasks.filter(
+t=>t.subjectId!==id
+);
+
+data.grades=
+data.grades.filter(
+g=>g.subjectId!==id
+);
+
+saveUsers();
+
+backToSubjects();
+
+updateEverything();
+
+}
+
+
+/* =====================================================
+ CALENDÁRIO
+===================================================== */
+
+let calendarDate=
+new Date();
+
+const months=[
+
+"Janeiro",
+"Fevereiro",
+"Março",
+"Abril",
+"Maio",
+"Junho",
+"Julho",
+"Agosto",
+"Setembro",
+"Outubro",
+"Novembro",
+"Dezembro"
+
+];
+
+
+function renderCalendar(){
+
+const year=
+calendarDate.getFullYear();
+
+const month=
+calendarDate.getMonth();
+
+document.getElementById(
+"monthYear"
+).innerText=
+months[month]+" "+year;
+
+const grid=
+document.getElementById(
+"calendarDays"
+);
+
+grid.innerHTML="";
+
+const firstDay=
+new Date(
+year,
+month,
+1
+).getDay();
+
+const totalDays=
+new Date(
+year,
+month+1,
+0
+).getDate();
+
+
+for(
+let i=0;
+i<firstDay;
+i++
+){
+
+grid.appendChild(
+document.createElement("div")
+);
+
+}
+
+
+for(
+let day=1;
+day<=totalDays;
+day++
+){
+
+const div=
+document.createElement(
+"div"
+);
+
+div.className="day";
+
+const today=
+new Date();
+
+if(
+day===today.getDate() &&
+month===today.getMonth() &&
+year===today.getFullYear()
+){
+
+div.classList.add(
+"today"
+);
+
+}
+
+div.innerHTML=
+`
+<div class="dayNumber">
+${day}
+</div>
+`;
+
+
+const date=
+year+
+"-"+
+String(month+1)
+.padStart(2,"0")+
+"-"+
+String(day)
+.padStart(2,"0");
+
+
+data.tasks
+.filter(
+t=>t.date===date
+)
+.forEach(
+task=>{
+
+const event=
+document.createElement(
+"div"
+);
+
+event.className="event";
+
+event.innerText=
+"📝 "+
+task.name;
+
+div.appendChild(
+event
+);
+
+});
+
+
+grid.appendChild(div);
+
+}
+
+}
+
+
+function previousMonth(){
+
+calendarDate.setMonth(
+calendarDate.getMonth()-1
+);
+
+renderCalendar();
+
+}
+
+
+function nextMonth(){
+
+calendarDate.setMonth(
+calendarDate.getMonth()+1
+);
+
+renderCalendar();
+
+}
+
+
+/* =====================================================
+ HORÁRIOS
+===================================================== */
+
+function openScheduleModal(id=null){
+
+modalType="schedule";
+
+editingId=id;
+
+const item=
+id
+?
+data.schedules.find(
+s=>s.id===id
+)
+:
+null;
+
+document.getElementById(
+"modalTitle"
+).innerText=
+item
+?
+"✏️ Editar horário"
+:
+"🏫 Novo horário";
+
+document.getElementById(
+"modalContent"
+).innerHTML=`
+
+<div class="formGroup">
+
+<label>Horário</label>
+
+<input
+id="modalTime"
+type="time"
+value="${
+item
+?
+item.time
+:
+""
+}">
+
+</div>
+
+<div class="formGroup">
+
+<label>Segunda-feira</label>
+
+<input
+id="modalMon"
+value="${
+item
+?
+escapeHTML(item.mon)
+:
+""
+}">
+
+</div>
+
+<div class="formGroup">
+
+<label>Terça-feira</label>
+
+<input
+id="modalTue"
+value="${
+item
+?
+escapeHTML(item.tue)
+:
+""
+}">
+
+</div>
+
+<div class="formGroup">
+
+<label>Quarta-feira</label>
+
+<input
+id="modalWed"
+value="${
+item
+?
+escapeHTML(item.wed)
+:
+""
+}">
+
+</div>
+
+<div class="formGroup">
+
+<label>Quinta-feira</label>
+
+<input
+id="modalThu"
+value="${
+item
+?
+escapeHTML(item.thu)
+:
+""
+}">
+
+</div>
+
+<div class="formGroup">
+
+<label>Sexta-feira</label>
+
+<input
+id="modalFri"
+value="${
+item
+?
+escapeHTML(item.fri)
+:
+""
+}">
+
+</div>
+
+`;
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+
+function showSchedules(){
+
+const list=
+document.getElementById(
+"scheduleList"
+);
+
+list.innerHTML="";
+
+data.schedules
+.sort(
+(a,b)=>
+(a.time||"").localeCompare(
+b.time||""
+)
+)
+.forEach(
+item=>{
+
+const tr=
+document.createElement("tr");
+
+tr.innerHTML=`
+
+<td>
+<strong>
+${item.time||"--:--"}
+</strong>
+</td>
+
+<td>
+${escapeHTML(item.mon||"")}
+</td>
+
+<td>
+${escapeHTML(item.tue||"")}
+</td>
+
+<td>
+${escapeHTML(item.wed||"")}
+</td>
+
+<td>
+${escapeHTML(item.thu||"")}
+</td>
+
+<td>
+${escapeHTML(item.fri||"")}
+</td>
+
+<td>
+
+<div class="tableAction">
+
+<button
+class="btn editBtn"
+onclick="openScheduleModal(
+${item.id}
+)">
+
+✏️
+
+</button>
+
+<button
+class="btn deleteBtn"
+onclick="deleteSchedule(
+${item.id}
+)">
+
+🗑
+
+</button>
+
+</div>
+
+</td>
+
+`;
+
+list.appendChild(tr);
+
+});
+
+}
+
+
+function deleteSchedule(id){
+
+if(
+!confirm(
+"Excluir este horário?"
+)
+) return;
+
+data.schedules=
+data.schedules.filter(
+s=>s.id!==id
+);
+
+saveUsers();
+
+updateEverything();
+
+}
+
+
+/* =====================================================
+ DESCOBRIR HORÁRIOS DA MATÉRIA
+===================================================== */
+
+function getSubjectSchedules(
+subjectName
+){
+
+const result=[];
+
+data.schedules.forEach(
+schedule=>{
+
+[
+["Segunda-feira",schedule.mon],
+["Terça-feira",schedule.tue],
+["Quarta-feira",schedule.wed],
+["Quinta-feira",schedule.thu],
+["Sexta-feira",schedule.fri]
+
+].forEach(
+item=>{
+
+if(
+item[1] &&
+item[1].toLowerCase()
+.includes(
+subjectName.toLowerCase()
+)
+){
+
+result.push({
+
+time:schedule.time,
+
+day:item[0]
+
+});
+
+}
+
+});
+
+});
+
+return result;
+
+}
+
+
+/* =====================================================
+ NOTAS GERAIS
+===================================================== */
+
+function fillGradeSubjects(){
+
+const select=
+document.getElementById(
+"gradeSubject"
+);
+
+select.innerHTML=
+"<option value=''>Selecione</option>";
+
+data.subjects.forEach(
+subject=>{
+
+const option=
+document.createElement(
+"option"
+);
+
+option.value=
+subject.id;
+
+option.innerText=
+subject.name;
+
+select.appendChild(option);
+
+});
+
+}
+
+
+function addGrade(){
+
+const subjectId=
+Number(
+document.getElementById(
+"gradeSubject"
+).value
+);
+
+const value=
+parseFloat(
+document.getElementById(
+"gradeValue"
+).value
+);
+
+const name=
+document.getElementById(
+"gradeName"
+).value.trim();
+
+if(
+!subjectId ||
+isNaN(value) ||
+!name
+){
+
+alert(
+"Preencha todos os campos."
+);
+
+return;
+
+}
+
+if(value<0 || value>10){
+
+alert(
+"A nota deve estar entre 0 e 10."
+);
+
+return;
+
+}
+
+const subject=
+data.subjects.find(
+s=>s.id===subjectId
+);
+
+data.grades.push({
+
+id:Date.now(),
+
+subjectId,
+
+subject:
+subject.name,
+
+name,
+
+value
+
+});
+
+saveUsers();
+
+document.getElementById(
+"gradeValue"
+).value="";
+
+document.getElementById(
+"gradeName"
+).value="";
+
+showGrades();
+
+drawChart();
+
+}
+
+
+function showGrades(){
+
+const list=
+document.getElementById(
+"gradeList"
+);
+
+list.innerHTML="";
+
+data.grades.forEach(
+grade=>{
+
+const div=
+document.createElement(
+"div"
+);
+
+div.className="grade";
+
+div.innerHTML=`
+
+<span>
+
+📚 <strong>
+${escapeHTML(
+grade.subject
+)}
+</strong>
+
+—
+
+${escapeHTML(
+grade.name
+)}
+
+:
+
+<strong>
+${grade.value.toFixed(1)}
+</strong>
+
+</span>
+
+<button
+class="btn deleteBtn"
+onclick="deleteGrade(
+${grade.id}
+)">
+
+🗑
+
+</button>
+
+`;
+
+list.appendChild(div);
+
+});
+
+}
+
+
+function deleteGrade(id){
+
+if(
+!confirm(
+"Excluir esta nota?"
+)
+) return;
+
+data.grades=
+data.grades.filter(
+g=>g.id!==id
+);
+
+saveUsers();
+
+updateEverything();
+
+}
+
+
+/* =====================================================
+ GRÁFICO
+===================================================== */
+
+function drawChart(){
+
+const chart=
+document.getElementById(
+"chart"
+);
+
+chart.innerHTML="";
+
+const averages={};
+
+data.grades.forEach(
+grade=>{
+
+if(
+!averages[
+grade.subject
+]
+){
+
+averages[
+grade.subject
+]=[];
+
+}
+
+averages[
+grade.subject
+].push(
+grade.value
+);
+
+});
+
+
+Object.keys(
+averages
+).forEach(
+subject=>{
+
+const values=
+averages[subject];
+
+const average=
+values.reduce(
+(a,b)=>a+b,
+0
+)/values.length;
+
+const column=
+document.createElement(
+"div"
+);
+
+column.className=
+"barColumn";
+
+column.innerHTML=`
+
+<strong>
+${average.toFixed(1)}
+</strong>
+
+<div
+class="bar"
+style="
+height:${average*18}px
+">
+
+</div>
+
+<div class="barName">
+
+${escapeHTML(
+subject
+)}
+
+</div>
+
+`;
+
+chart.appendChild(
+column
+);
+
+});
+
+
+if(
+Object.keys(
+averages
+).length===0
+){
+
+chart.innerHTML=
+`
+<div class="empty">
+Adicione notas para visualizar o gráfico.
+</div>
+`;
+
+}
+
+}
+
+
+/* =====================================================
+ METAS
+===================================================== */
+
+function openGoalModal(id=null){
+
+modalType="goal";
+
+editingId=id;
+
+const goal=
+id
+?
+data.goals.find(
+g=>g.id===id
+)
+:
+null;
+
+document.getElementById(
+"modalTitle"
+).innerText=
+goal
+?
+"✏️ Editar meta"
+:
+"🎯 Nova meta";
+
+document.getElementById(
+"modalContent"
+).innerHTML=`
+
+<div class="formGroup">
+
+<label>Meta</label>
+
+<input
+id="modalGoalName"
+value="${
+goal
+?
+escapeHTML(goal.name)
+:
+""
+}"
+placeholder="Ex.: Melhorar em Matemática">
+
+</div>
+
+<div class="formGroup">
+
+<label>Prazo</label>
+
+<input
+id="modalGoalDate"
+type="date"
+value="${
+goal
+?
+goal.date
+:
+""
+}">
+
+</div>
+
+`;
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+
+function showGoals(){
+
+const list=
+document.getElementById(
+"goalList"
+);
+
+list.innerHTML="";
+
+data.goals.forEach(
+goal=>{
+
+const div=
+document.createElement(
+"div"
+);
+
+div.className="goal";
+
+div.innerHTML=`
+
+<h3>
+🎯 ${escapeHTML(
+goal.name
+)}
+</h3>
+
+<p>
+
+📅 Prazo:
+${
+goal.date ||
+"Não definido"
+}
+
+</p>
+
+<div
+class="taskActions">
+
+<button
+class="btn editBtn"
+onclick="openGoalModal(
+${goal.id}
+)">
+
+✏️ Editar
+
+</button>
+
+<button
+class="btn deleteBtn"
+onclick="deleteGoal(
+${goal.id}
+)">
+
+🗑 Excluir
+
+</button>
+
+</div>
+
+`;
+
+list.appendChild(div);
+
+});
+
+if(!data.goals.length){
+
+list.innerHTML=
+`
+<div class="empty">
+Nenhuma meta cadastrada.
+</div>
+`;
+
+}
+
+}
+
+
+function deleteGoal(id){
+
+if(
+!confirm(
+"Excluir esta meta?"
+)
+) return;
+
+data.goals=
+data.goals.filter(
+g=>g.id!==id
+);
+
+saveUsers();
+
+updateEverything();
+
+}
+
+
+/* =====================================================
+ ANOTAÇÕES
+===================================================== */
+
+function saveNotes(){
+
+data.notes=
+document.getElementById(
+"notes"
+).value;
+
+saveUsers();
+
+alert(
+"Anotações salvas!"
+);
+
+}
+
+
+/* =====================================================
+ TEMA
+===================================================== */
+
+function toggleTheme(){
+
+document.body.classList.toggle(
+"dark"
+);
+
+data.dark=
+document.body.classList.contains(
+"dark"
+);
+
+saveUsers();
+
+}
+
+
+/* =====================================================
+ ESTATÍSTICAS
+===================================================== */
+
+function updateStats(){
+
+document.getElementById(
+"statMaterias"
+).innerText=
+data.subjects.length;
+
+document.getElementById(
+"statTasks"
+).innerText=
+data.tasks.filter(
+t=>!t.completed
+).length;
+
+document.getElementById(
+"statCompleted"
+).innerText=
+data.tasks.filter(
+t=>t.completed
+).length;
+
+document.getElementById(
+"statGoals"
+).innerText=
+data.goals.length;
+
+}
+
+
+/* =====================================================
+ ATUALIZAR TUDO
+===================================================== */
+
+function updateEverything(){
+
+showSubjects();
+
+showSchedules();
+
+fillGradeSubjects();
+
+showGrades();
+
+drawChart();
+
+showGoals();
+
+updateStats();
+
+renderCalendar();
+
+document.getElementById(
+"notes"
+).value=
+data.notes || "";
+
+if(data.dark){
+
+document.body.classList.add(
+"dark"
+);
+
+}else{
+
+document.body.classList.remove(
+"dark"
+);
+
+}
+
+}
+
+
+/* =====================================================
+ ESCAPAR HTML
+===================================================== */
+
+function escapeHTML(text){
+
+return String(text || "")
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+
+/* =====================================================
+ LOGIN AUTOMÁTICO
+===================================================== */
+
+const savedUser=
+localStorage.getItem(
+"currentPlannerUserV3"
+);
+
+if(
+savedUser &&
+users[savedUser]
+){
+
+currentUser=
+savedUser;
+
+data=
+users[currentUser];
+
+showApp();
+
+}
+
+</script>
+
+</body>
+</html> 
